@@ -1,0 +1,47 @@
+Build a browser-openable app called "[brand-slug]-category-intelligence": a competitive category intelligence report for [FOCUS BRAND], built entirely from the public Meta Ad Library (Motion inspo library). No spend or performance data for any brand, [FOCUS BRAND] included. Make it private (sign-in required).
+
+=== FILL IN ===
+- Focus brand: [FOCUS BRAND]
+- Focus brand website: [https://...]
+- Focus brand products/lines advertised: [e.g. Product A, Product B]
+- Category name (for the headline): [e.g. "Consumer cybersecurity and digital privacy"]
+- Competitors (3 to 6), grouped by type:
+  - [Type 1, e.g. "direct rivals"]: [Brand, Brand, Brand]
+  - [Type 2, e.g. "alternatives / adjacent"]: [Brand, Brand]
+- Window: ads launched [START DATE] to [END DATE] (default: last 4 full weeks), bucketed by launch week
+- Sample size: newest [40] [FOCUS BRAND] ads + newest [20] per competitor
+- Focus brand color: [hex, or "pull from the brand's site"]
+- Live offers or proof points to check against (optional): [e.g. "Black Friday sale", "X customers", "award"]
+=== END FILL IN ===
+
+DATA WORK
+1. Confirm each brand's inspo brand ID before pulling anything. If a brand can't be matched confidently, stop and ask me.
+2. Pull all unique creatives per brand in the window (one query per brand, run concurrently) to count launches per week and the format mix (video / image / carousel %).
+3. For every sampled ad, pull the ad insights summary (frame-by-frame description, hook, copy), the transcript where the ad talks, the CTA button text and the landing page URL.
+4. Build the taxonomy for this category from the sampled ads, then freeze it before tagging:
+   - About 20 messaging themes specific to this category (plain-language labels, like "Data brokers selling your info" or "Price, discount and deals")
+   - About 10 creative angles (e.g. Problem and solution, Testimonial, Educational, Demo and proof, Quiz or self check, Deal and offer, Entertainment, Authority and expert, Fear appeal, Comparison, Launch announcement)
+   - About 8 intended audiences specific to this category
+   - About 10 formats (e.g. creator talking head, text led static, offer static, explainer video, UGC, carousel)
+5. Tag every ad from its own creative evidence only: up to 3 themes, 1 angle, 1 audience, 1 format, posture (Soft or Direct) and funnel stage (Aware, Consider, Convert).
+6. Check [FOCUS BRAND]'s website for live offers and proof points, so gaps can be called out against what the brand already has.
+7. Compute every share, count and gap with a script (share = ads carrying the tag / that brand's analyzed ads). Quote real hooks and lines word for word.
+
+PAGE STRUCTURE (in this order)
+- Top marquee ticker of real [FOCUS BRAND] on-screen hooks, in caps.
+- Hero: eyebrow "[FOCUS BRAND] · META AD LIBRARY · <build date>", headline "[Category name], decoded.", a short intro naming every brand and ending "Click any ad, anywhere on this page.", plus the methodology note (public Ad Library only, so read it as what the category is saying, not what is winning).
+- Stat strip, 6 cards: Brands scanned; Ads launched in window; Creatives analyzed (focus vs competitor split); Hooks read (full transcripts plus on-screen and headline openers); Messaging themes (plus format and angle counts); Themes [FOCUS BRAND] skips (themes the category runs with zero [FOCUS BRAND] ads).
+- Scrolling thumbnail wall of the analyzed ads (video ads show a play marker).
+- 01 · Creative volume: an opinionated headline drawn from the data, a weekly launches line chart per brand (hover isolates a line, clicking a point shows what launched that week), and one card per brand: launched, analyzed, video/image/carousel %, products advertised.
+- 02 · Messaging landscape, "What the category is actually saying": a theme x brand heatmap of shares with the [FOCUS BRAND] column in the focus color. Clicking a theme or cell shows those ads right below the grid with a count line ("N analyzed ads carry X. M of them are [FOCUS BRAND]'s."). Then 4 insight cards: Where you lead / Where the category lives / Where you are absent / The format story, each with a short bold headline and a paragraph of specific numbers and quoted lines.
+- 03 · Angles and audiences: paired horizontal bars (focus color = [FOCUS BRAND], gray = competitor average) for angles and for audiences, flagging "[FOCUS BRAND] leads" or "category leads". Clicking a bar shows the ads.
+- 04 · The main differences: [FOCUS BRAND] next to one competitor, with a picker to switch competitors. One representative live ad each plus the pattern behind it, then a closing paragraph naming [FOCUS BRAND]'s lane and the open moves.
+- 05 · CTAs and landing pages: a table per brand with top button texts (with counts), posture %, the Aware/Consider/Convert split, and the top 3 landing URLs with their share.
+- 06 · Creative diversity matrix, category edition, "Every theme against every format. Where nobody has gone yet.": a theme x format grid with ★ for whitespace (nobody is there) and a marker for cells [FOCUS BRAND] occupies. Cells click through to their ads.
+- 07 · Briefs, ready to ship, "Six concepts built from the gaps, with reference ads attached": 6 concept cards, each with a punchy title, a gap label (e.g. "Competitor-only gap · [Theme] x [Format]"), the reasoning with numbers, a row of reference ad thumbnails and a reference count.
+
+INTERACTIONS AND DESIGN
+- Every ad thumbnail anywhere on the page opens a modal with the creative (videos play), brand, launch date, hook, transcript, summary, tags, CTA and landing page.
+- Editorial, confident tone: short declarative section headlines, numbered eyebrows ("01 · ..."), concrete numbers and quotes, no hedging.
+- [FOCUS BRAND] in the focus color, competitors in neutral grays.
+- Use only media URLs returned by the library. Never invent ads, quotes or numbers. The footer states the source, window and sample sizes.
