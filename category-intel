@@ -1,3 +1,14 @@
+brand: [FOCUS BRAND]
+site: [https://...]
+products: [Product A, Product B]
+category: [e.g. "Consumer cybersecurity and digital privacy"]
+competitors: [Type 1]: Brand, Brand | [Type 2]: Brand, Brand
+window: [START] to [END]
+sample: [40] focus / [20] per competitor
+color: [hex]
+proof: [live offers or proof points]
+
+
 Build a browser-openable app called "[brand-slug]-category-intelligence": a competitive category intelligence report for [FOCUS BRAND], built entirely from the public Meta Ad Library (Motion inspo library). No spend or performance data for any brand, [FOCUS BRAND] included. Make it private (sign-in required).
 
 === FILL IN ===
